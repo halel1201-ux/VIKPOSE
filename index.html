@@ -1,0 +1,1721 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VK Posing Coach – נטע ליבוביטץ | פוזינג לתחרויות פיתוח גוף</title>
+  <meta name="description" content="ליווי פוזינג מקצועי לתחרויות פיתוח גוף לגברים – Bodybuilding, Classic Physique, Men's Physique. נטע ליבוביטץ, VK Posing Coach." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black:  '#0B0B0B',
+              orange: '#F39A5A',
+              copper: '#D4845A',
+              gold:   '#E8A870',
+              white:  '#F5F5F5',
+              gray:   '#1A1A1A',
+              muted:  '#888888',
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans:  ['Montserrat', 'sans-serif'],
+          },
+          backgroundImage: {
+            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0B0B0B;
+      color: #F5F5F5;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+
+    /* ── Custom scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0B0B; }
+    ::-webkit-scrollbar-thumb { background: #F39A5A; border-radius: 3px; }
+
+    /* ── Glassmorphism ── */
+    .glass {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(243,154,90,0.15);
+    }
+    .glass-dark {
+      background: rgba(11,11,11,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(243,154,90,0.12);
+    }
+
+    /* ── Glow effects ── */
+    .glow-orange { box-shadow: 0 0 30px rgba(243,154,90,0.3), 0 0 60px rgba(243,154,90,0.1); }
+    .glow-orange-sm { box-shadow: 0 0 15px rgba(243,154,90,0.25); }
+    .text-glow { text-shadow: 0 0 40px rgba(243,154,90,0.4); }
+
+    /* ── Gradient text ── */
+    .gradient-text {
+      background: linear-gradient(135deg, #F39A5A 0%, #E8A870 40%, #D4845A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Hero canvas ── */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* ── Animated border ── */
+    .animated-border {
+      position: relative;
+    }
+    .animated-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, #F39A5A, transparent, #D4845A);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: border-rotate 4s linear infinite;
+    }
+    @keyframes border-rotate {
+      0%   { background: linear-gradient(0deg, #F39A5A, transparent, #D4845A); }
+      25%  { background: linear-gradient(90deg, #F39A5A, transparent, #D4845A); }
+      50%  { background: linear-gradient(180deg, #F39A5A, transparent, #D4845A); }
+      75%  { background: linear-gradient(270deg, #F39A5A, transparent, #D4845A); }
+      100% { background: linear-gradient(360deg, #F39A5A, transparent, #D4845A); }
+    }
+
+    /* ── Scroll animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Delay utilities ── */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+    .delay-500 { transition-delay: 500ms; }
+
+    /* ── Pricing cards ── */
+    .pricing-card {
+      transition: transform 0.4s cubic-bezier(.16,1,.3,1), box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(243,154,90,0.2), 0 0 0 1px rgba(243,154,90,0.3);
+    }
+    .pricing-card.featured {
+      background: linear-gradient(135deg, rgba(243,154,90,0.12) 0%, rgba(212,132,90,0.08) 100%);
+      border: 1px solid rgba(243,154,90,0.4);
+      transform: scale(1.04);
+    }
+    .pricing-card.featured:hover {
+      transform: scale(1.04) translateY(-8px);
+      box-shadow: 0 30px 80px rgba(243,154,90,0.3), 0 0 0 1px rgba(243,154,90,0.5);
+    }
+
+    /* ── Nav link ── */
+    .nav-link {
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: #F39A5A;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after, .nav-link:hover { color: #F39A5A; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ── Feature card ── */
+    .feature-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: default;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(243,154,90,0.15);
+      border-color: rgba(243,154,90,0.35);
+    }
+
+    /* ── Gallery card ── */
+    .gallery-card {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+    .gallery-card:hover { transform: scale(1.03); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .gallery-card .overlay {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .gallery-card:hover .overlay { opacity: 1; }
+
+    /* ── Testimonial ── */
+    .testimonial-card {
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(243,154,90,0.35);
+    }
+
+    /* ── FAQ accordion ── */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(.16,1,.3,1), padding 0.3s ease;
+    }
+    .faq-answer.open { max-height: 400px; }
+    .faq-icon { transition: transform 0.3s ease; }
+    .faq-icon.open { transform: rotate(45deg); }
+
+    /* ── WhatsApp button ── */
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(37,211,102,0.4);
+    }
+
+    /* ── CTA Primary ── */
+    .cta-primary {
+      background: linear-gradient(135deg, #F39A5A 0%, #D4845A 100%);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    }
+    .cta-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(243,154,90,0.5);
+      filter: brightness(1.1);
+    }
+
+    /* ── CTA Ghost ── */
+    .cta-ghost {
+      border: 1.5px solid rgba(243,154,90,0.6);
+      color: #F39A5A;
+      transition: all 0.3s ease;
+    }
+    .cta-ghost:hover {
+      background: rgba(243,154,90,0.1);
+      border-color: #F39A5A;
+      box-shadow: 0 0 20px rgba(243,154,90,0.2);
+    }
+
+    /* ── Shimmer ── */
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer {
+      background: linear-gradient(90deg, rgba(243,154,90,0) 0%, rgba(243,154,90,0.15) 50%, rgba(243,154,90,0) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+
+    /* ── Pulse ring ── */
+    @keyframes pulse-ring {
+      0%   { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid #F39A5A;
+      animation: pulse-ring 2s ease-out infinite;
+    }
+
+    /* ── Hero number counter ── */
+    .stat-number { font-variant-numeric: tabular-nums; }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243,154,90,0.3), transparent);
+    }
+
+    /* ── Badge ── */
+    .badge-recommended {
+      background: linear-gradient(135deg, #F39A5A, #D4845A);
+      color: #0B0B0B;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* ── Mobile nav ── */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(.16,1,.3,1);
+    }
+    #mobile-menu.open { max-height: 400px; }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
+      .animated-border::before { animation: none; }
+      .shimmer { animation: none; }
+      .pulse-ring::before { animation: none; }
+    }
+
+    /* ── Section spacing ── */
+    .section { padding: 100px 0; }
+    @media (max-width: 768px) { .section { padding: 64px 0; } }
+
+    /* ── Star rating ── */
+    .stars { color: #F39A5A; letter-spacing: 2px; }
+
+    /* ── Input styles ── */
+    .form-input {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(243,154,90,0.2);
+      color: #F5F5F5;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: rgba(243,154,90,0.6);
+      box-shadow: 0 0 0 3px rgba(243,154,90,0.1);
+    }
+    .form-input::placeholder { color: #666; }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #F39A5A;
+      font-weight: 600;
+    }
+
+    /* ── Hero decorative line ── */
+    .hero-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, #F39A5A, transparent);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ══════════════════════════════════
+     NAVIGATION
+══════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 right-0 left-0 z-50 transition-all duration-500" style="background: rgba(11,11,11,0);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-3 group" aria-label="VK Posing Coach">
+        <!-- Logo Image -->
+        <img src="logo.png" alt="VK Posing Coach Logo"
+             width="42" height="42"
+             class="transition-transform duration-300 group-hover:scale-110 object-contain"
+             style="filter: drop-shadow(0 0 8px rgba(243,154,90,0.3));" />
+        <div>
+          <div class="font-serif font-700 text-sm tracking-widest text-brand-white uppercase leading-none">VK</div>
+          <div class="font-sans text-xs tracking-widest text-brand-orange uppercase leading-none mt-0.5" style="font-size:0.6rem;">Posing Coach</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8 font-sans text-sm font-500 tracking-wide">
+        <a href="#about"        class="nav-link text-brand-white/80 cursor-pointer">אודות</a>
+        <a href="#pricing"      class="nav-link text-brand-white/80 cursor-pointer">מסלולים</a>
+        <a href="#results"      class="nav-link text-brand-white/80 cursor-pointer">תוצאות</a>
+        <a href="#testimonials" class="nav-link text-brand-white/80 cursor-pointer">ביקורות</a>
+        <a href="#faq"          class="nav-link text-brand-white/80 cursor-pointer">שאלות</a>
+        <a href="#contact"
+           class="cta-primary cursor-pointer px-5 py-2.5 rounded-full font-sans text-sm font-600 text-white tracking-wide">
+          קביעת שיעור
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="mobile-toggle" class="md:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5 cursor-pointer" aria-label="תפריט">
+        <span class="hamburger-line block w-6 h-0.5 bg-brand-white transition-all duration-300"></span>
+        <span class="hamburger-line block w-6 h-0.5 bg-brand-orange transition-all duration-300"></span>
+        <span class="hamburger-line block w-4 h-0.5 bg-brand-white transition-all duration-300"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden glass-dark rounded-2xl mb-4 overflow-hidden">
+      <div class="p-6 flex flex-col gap-4 font-sans text-sm font-500">
+        <a href="#about"        class="text-brand-white/80 hover:text-brand-orange transition-colors py-2 cursor-pointer">אודות</a>
+        <a href="#pricing"      class="text-brand-white/80 hover:text-brand-orange transition-colors py-2 cursor-pointer">מסלולים</a>
+        <a href="#results"      class="text-brand-white/80 hover:text-brand-orange transition-colors py-2 cursor-pointer">תוצאות</a>
+        <a href="#testimonials" class="text-brand-white/80 hover:text-brand-orange transition-colors py-2 cursor-pointer">ביקורות</a>
+        <a href="#faq"          class="text-brand-white/80 hover:text-brand-orange transition-colors py-2 cursor-pointer">שאלות</a>
+        <a href="#contact"      class="cta-primary text-center px-5 py-3 rounded-full font-600 text-white cursor-pointer">קביעת שיעור</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════
+     HERO SECTION
+══════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden" style="background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(243,154,90,0.08) 0%, #0B0B0B 70%);">
+
+  <!-- Particle canvas -->
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background grid -->
+  <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(243,154,90,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(243,154,90,0.3) 1px, transparent 1px); background-size: 60px 60px;" aria-hidden="true"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-28 pb-16">
+
+    <!-- Section label -->
+    <div class="reveal flex items-center justify-center gap-3 mb-8">
+      <div class="hero-line" style="background: linear-gradient(90deg, transparent, #F39A5A);" aria-hidden="true"></div>
+      <span class="section-label">מנס פיזיק · קלאסיק פיזיק · בודיבילדינג</span>
+      <div class="hero-line" aria-hidden="true"></div>
+    </div>
+
+    <!-- Logo Shield (large, decorative) -->
+    <div class="reveal delay-100 flex justify-center mb-8">
+      <div class="relative">
+        <!-- Glow ring -->
+        <div class="absolute inset-0 rounded-full blur-3xl opacity-30" style="background: radial-gradient(circle, #F39A5A, transparent);" aria-hidden="true"></div>
+        <!-- Hero Logo Image -->
+        <img src="logo.png" alt="VK Posing Coach Logo"
+             width="150" height="150"
+             class="relative object-contain"
+             style="filter: drop-shadow(0 0 30px rgba(243,154,90,0.5)) drop-shadow(0 0 60px rgba(243,154,90,0.2));" />
+      </div>
+    </div>
+
+    <!-- Coach name -->
+    <div class="reveal delay-200 font-sans text-sm tracking-widest text-brand-muted uppercase mb-3 font-500">
+      נטע ליבוביטץ
+    </div>
+
+    <!-- Main headline -->
+    <h1 class="reveal delay-200 font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-900 leading-none mb-6 text-glow">
+      <span class="gradient-text">פוזינג</span>
+      <br />
+      <span class="text-brand-white">שמנצח</span>
+      <br />
+      <span class="gradient-text">תחרויות</span>
+    </h1>
+
+    <!-- Sub headline -->
+    <p class="reveal delay-300 font-sans text-base sm:text-lg md:text-xl text-brand-white/65 max-w-2xl mx-auto leading-relaxed mb-10">
+      ליווי פוזינג מקצועי לגברים בתחרויות פיתוח גוף –
+      <span class="text-brand-orange font-500">Men's Physique</span>,
+      <span class="text-brand-orange font-500">Classic Physique</span>,
+      <span class="text-brand-orange font-500">Bodybuilding</span>
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="reveal delay-400 flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+      <a href="#contact" class="cta-primary cursor-pointer px-8 py-4 rounded-full font-sans font-700 text-base text-white tracking-wide min-w-48 text-center">
+        קבע שיעור ראשון
+      </a>
+      <a href="#pricing" class="cta-ghost cursor-pointer px-8 py-4 rounded-full font-sans font-600 text-base tracking-wide min-w-48 text-center">
+        צפה במסלולים
+      </a>
+    </div>
+
+    <!-- Stats row -->
+    <div class="reveal delay-500 grid grid-cols-3 gap-4 max-w-lg mx-auto">
+      <div class="glass rounded-2xl p-4 text-center">
+        <div class="stat-number gradient-text font-serif text-3xl font-800">100+</div>
+        <div class="font-sans text-xs text-brand-white/50 mt-1 tracking-wide">מתחרים</div>
+      </div>
+      <div class="glass rounded-2xl p-4 text-center">
+        <div class="stat-number gradient-text font-serif text-3xl font-800">5+</div>
+        <div class="font-sans text-xs text-brand-white/50 mt-1 tracking-wide">שנות ניסיון</div>
+      </div>
+      <div class="glass rounded-2xl p-4 text-center">
+        <div class="stat-number gradient-text font-serif text-3xl font-800">★★★</div>
+        <div class="font-sans text-xs text-brand-white/50 mt-1 tracking-wide">ניצחונות</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before/After showcase area -->
+  <div class="reveal w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <!-- Image placeholder cards -->
+      <div class="gallery-card relative rounded-2xl overflow-hidden" style="aspect-ratio: 3/4; background: linear-gradient(135deg, #1a1a1a, #222); border: 1px solid rgba(243,154,90,0.15);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.4)" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/30 tracking-wide">תמונת פוזינג</span>
+        </div>
+        <div class="overlay absolute inset-0 flex items-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+          <span class="font-sans text-xs text-brand-orange font-600 tracking-wider">Classic Physique</span>
+        </div>
+      </div>
+      <div class="gallery-card relative rounded-2xl overflow-hidden" style="aspect-ratio: 3/4; background: linear-gradient(135deg, #181818, #1e1e1e); border: 1px solid rgba(243,154,90,0.15);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.4)" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/30 tracking-wide">תמונת פוזינג</span>
+        </div>
+        <div class="overlay absolute inset-0 flex items-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+          <span class="font-sans text-xs text-brand-orange font-600 tracking-wider">Men's Physique</span>
+        </div>
+      </div>
+      <div class="gallery-card relative rounded-2xl overflow-hidden" style="aspect-ratio: 3/4; background: linear-gradient(135deg, #161616, #1c1c1c); border: 1px solid rgba(243,154,90,0.15);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.4)" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/30 tracking-wide">תמונת פוזינג</span>
+        </div>
+        <div class="overlay absolute inset-0 flex items-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+          <span class="font-sans text-xs text-brand-orange font-600 tracking-wider">Bodybuilding</span>
+        </div>
+      </div>
+      <div class="gallery-card relative rounded-2xl overflow-hidden hidden md:block" style="aspect-ratio: 3/4; background: linear-gradient(135deg, #141414, #1a1a1a); border: 1px solid rgba(243,154,90,0.15);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.4)" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/30 tracking-wide">תמונת פוזינג</span>
+        </div>
+        <div class="overlay absolute inset-0 flex items-end p-3" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+          <span class="font-sans text-xs text-brand-orange font-600 tracking-wider">Bodybuilding</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce" aria-hidden="true">
+    <span class="font-sans text-xs text-brand-white/30 tracking-widest uppercase">גלול</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.5)" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════
+     ABOUT SECTION
+══════════════════════════════════ -->
+<section id="about" class="section" style="background: radial-gradient(ellipse 60% 50% at 100% 50%, rgba(243,154,90,0.04) 0%, transparent 70%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="reveal section-label mb-4">אודות</div>
+      <h2 class="reveal delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-800 text-brand-white mb-6 leading-tight">
+        למה לבחור ב-<span class="gradient-text">VK</span>
+        <br class="hidden sm:block"/>
+        <span class="gradient-text">POSING COACH</span>
+      </h2>
+      <p class="reveal delay-200 font-sans text-brand-white/60 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+        נטע ליבוביטץ מביאה ניסיון, מקצועיות ותשוקה אמיתית לעולם הפוזינג התחרותי.
+        כל מתחרה מקבל ליווי אישי, מדויק ומקצועי עד לשלב האחרון על הבמה.
+      </p>
+    </div>
+
+    <!-- Feature Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <div class="reveal delay-100 feature-card glass rounded-2xl p-8" style="border: 1px solid rgba(243,154,90,0.12);">
+        <div class="w-14 h-14 rounded-xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(243,154,90,0.2), rgba(212,132,90,0.1));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-700 text-brand-white mb-3">התאמה אישית לכל קטגוריה</h3>
+        <p class="font-sans text-sm text-brand-white/55 leading-relaxed">כל קטגוריה דורשת סגנון פוזינג שונה. Men's Physique, Classic Physique, Bodybuilding – כל אחד מקבל פרוטוקול מותאם אישית.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="reveal delay-200 feature-card glass rounded-2xl p-8" style="border: 1px solid rgba(243,154,90,0.12);">
+        <div class="w-14 h-14 rounded-xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(243,154,90,0.2), rgba(212,132,90,0.1));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-700 text-brand-white mb-3">לימוד הצגת גוף נכונה</h3>
+        <p class="font-sans text-sm text-brand-white/55 leading-relaxed">לא רק לעמוד – להציג. לימוד טכניקת פוזינג מעמיקה שמציגה את החוזקות ומסתירה את החולשות.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="reveal delay-300 feature-card glass rounded-2xl p-8" style="border: 1px solid rgba(243,154,90,0.12);">
+        <div class="w-14 h-14 rounded-xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(243,154,90,0.2), rgba(212,132,90,0.1));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-700 text-brand-white mb-3">שליטה בבמה ובטחון עצמי</h3>
+        <p class="font-sans text-sm text-brand-white/55 leading-relaxed">הבמה היא הרגע שלך. אנחנו בונים ביטחון, נוכחות ושליטה מלאה בכל רגע מול השופטים.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="reveal delay-100 feature-card glass rounded-2xl p-8" style="border: 1px solid rgba(243,154,90,0.12);">
+        <div class="w-14 h-14 rounded-xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(243,154,90,0.2), rgba(212,132,90,0.1));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-700 text-brand-white mb-3">פוזינג לתחרות מקצועית</h3>
+        <p class="font-sans text-sm text-brand-white/55 leading-relaxed">הכנה מלאה לתחרויות NPC, IFBB ותחרויות ישראליות. ידע מעמיק בדרישות כל ארגון ושיפוט.</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="reveal delay-200 feature-card glass rounded-2xl p-8" style="border: 1px solid rgba(243,154,90,0.12);">
+        <div class="w-14 h-14 rounded-xl mb-6 flex items-center justify-center" style="background: linear-gradient(135deg, rgba(243,154,90,0.2), rgba(212,132,90,0.1));">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-700 text-brand-white mb-3">זרימה, מעברים ונוכחות</h3>
+        <p class="font-sans text-sm text-brand-white/55 leading-relaxed">עבודה על מעברים חלקים, זרימה בין פוזות ונוכחות סטייג' שמושכת את תשומת לב השופטים.</p>
+      </div>
+
+      <!-- Card 6 – Coach quote -->
+      <div class="reveal delay-300 feature-card rounded-2xl p-8 relative overflow-hidden" style="background: linear-gradient(135deg, rgba(243,154,90,0.1), rgba(212,132,90,0.05)); border: 1px solid rgba(243,154,90,0.25);">
+        <div class="shimmer absolute inset-0" aria-hidden="true"></div>
+        <div class="relative z-10">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="rgba(243,154,90,0.3)" aria-hidden="true" class="mb-4">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+          </svg>
+          <p class="font-serif text-lg font-600 text-brand-white leading-relaxed italic mb-4">
+            "כל פוז, כל מעבר, כל רגע על הבמה – זה אמנות שלומדים ומשלמים."
+          </p>
+          <div class="font-sans text-xs text-brand-orange tracking-widest uppercase font-600">— נטע ליבוביטץ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════
+     PRICING SECTION
+══════════════════════════════════ -->
+<section id="pricing" class="section" style="background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(243,154,90,0.05) 0%, #0B0B0B 70%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="reveal section-label mb-4">תמחור</div>
+      <h2 class="reveal delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-800 text-brand-white mb-6">
+        מסלולי <span class="gradient-text">פוזינג</span>
+      </h2>
+      <p class="reveal delay-200 font-sans text-brand-white/55 text-base md:text-lg max-w-xl mx-auto">
+        בחר את המסלול המתאים לך ולתחרות שלך. כל מסלול כולל ליווי אישי ומקצועי.
+      </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+
+      <!-- Card 1: Single Session -->
+      <div class="reveal delay-100 pricing-card glass rounded-3xl p-8 flex flex-col" style="border: 1px solid rgba(243,154,90,0.15);">
+        <div class="mb-6">
+          <div class="font-sans text-xs tracking-widest text-brand-muted uppercase mb-2 font-600">מסלול בסיס</div>
+          <h3 class="font-serif text-2xl font-800 text-brand-white mb-1">שיעור בודד</h3>
+          <p class="font-sans text-sm text-brand-white/50">מושלם לטעימה ולהתחלה</p>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-8 pb-8" style="border-bottom: 1px solid rgba(243,154,90,0.15);">
+          <div class="flex items-baseline gap-2 justify-center">
+            <!-- Replace [PRICE] with actual price -->
+            <span class="font-serif text-5xl font-900 gradient-text" id="price-1">[מחיר]</span>
+            <span class="font-sans text-sm text-brand-white/40">₪</span>
+          </div>
+          <p class="font-sans text-xs text-brand-white/40 text-center mt-2">לשיעור אחד</p>
+        </div>
+
+        <!-- Features -->
+        <ul class="flex-1 space-y-4 mb-8">
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">שיעור פוזינג אישי</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">תיקון טכניקה</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">עבודה על מעברים</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">משך: 60 דקות</span>
+          </li>
+        </ul>
+
+        <a href="#contact" class="cta-ghost cursor-pointer block text-center px-6 py-3.5 rounded-full font-sans font-600 text-sm tracking-wide">
+          התחל עכשיו
+        </a>
+      </div>
+
+      <!-- Card 2: 5 Sessions (Featured) -->
+      <div class="reveal delay-200 pricing-card featured rounded-3xl p-8 flex flex-col relative overflow-hidden">
+        <!-- Shimmer effect -->
+        <div class="shimmer absolute inset-0" aria-hidden="true"></div>
+        <!-- Badge -->
+        <div class="absolute top-6 left-6">
+          <span class="badge-recommended">מומלץ למתחרים</span>
+        </div>
+
+        <div class="relative z-10 flex flex-col h-full">
+          <div class="mb-6 mt-6">
+            <div class="font-sans text-xs tracking-widest text-brand-orange uppercase mb-2 font-600">מסלול מומלץ</div>
+            <h3 class="font-serif text-3xl font-900 text-brand-white mb-1">ליווי ללא הגבלה</h3>
+            <p class="font-sans text-sm text-brand-white/60">עד יום התחרות</p>
+          </div>
+
+          <!-- Price -->
+          <div class="mb-8 pb-8" style="border-bottom: 1px solid rgba(243,154,90,0.25);">
+            <div class="flex items-baseline gap-2 justify-center">
+              <span class="font-serif text-6xl font-900 gradient-text" id="price-3">[מחיר]</span>
+              <span class="font-sans text-sm text-brand-white/40">₪</span>
+            </div>
+            <p class="font-sans text-xs text-brand-white/50 text-center mt-2">ליווי מלא עד התחרות</p>
+          </div>
+
+          <!-- Features -->
+          <ul class="flex-1 space-y-4 mb-8">
+            <li class="flex items-center gap-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">שיעורים ללא הגבלה</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">מעקב רציף</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">תמיכה מלאה עד יום התחרות</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">התאמה אישית לפי קטגוריה</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">חידוד פוזינג שבועי</span>
+            </li>
+          </ul>
+
+          <a href="#contact" class="cta-primary cursor-pointer block text-center px-6 py-4 rounded-full font-sans font-700 text-base text-white tracking-wide glow-orange-sm">
+            אני רוצה לנצח
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: 5-Pack -->
+      <div class="reveal delay-300 pricing-card glass rounded-3xl p-8 flex flex-col" style="border: 1px solid rgba(243,154,90,0.15);">
+        <div class="mb-6">
+          <div class="font-sans text-xs tracking-widest text-brand-muted uppercase mb-2 font-600">חבילת שיעורים</div>
+          <h3 class="font-serif text-2xl font-800 text-brand-white mb-1">חבילת 5 שיעורים</h3>
+          <p class="font-sans text-sm text-brand-white/50">התקדמות עקבית ומובנית</p>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-8 pb-8" style="border-bottom: 1px solid rgba(243,154,90,0.15);">
+          <div class="flex items-baseline gap-2 justify-center">
+            <span class="font-serif text-5xl font-900 gradient-text" id="price-2">[מחיר]</span>
+            <span class="font-sans text-sm text-brand-white/40">₪</span>
+          </div>
+          <p class="font-sans text-xs text-brand-white/40 text-center mt-2">עבור 5 שיעורים</p>
+        </div>
+
+        <!-- Features -->
+        <ul class="flex-1 space-y-4 mb-8">
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">5 שיעורים אישיים</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">בניית רוטינת פוזינג</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">ליווי עד שיפור מלא</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/75">תיקונים אישיים</span>
+          </li>
+        </ul>
+
+        <a href="#contact" class="cta-ghost cursor-pointer block text-center px-6 py-3.5 rounded-full font-sans font-600 text-sm tracking-wide">
+          בחר חבילה
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="reveal text-center mt-10">
+      <p class="font-sans text-sm text-brand-white/35 tracking-wide">
+        לא בטוח איזה מסלול מתאים לך?
+        <a href="#contact" class="text-brand-orange hover:text-brand-gold transition-colors cursor-pointer font-500 underline underline-offset-4">דבר איתי</a>
+        ואמליץ על הנכון עבורך
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════
+     RESULTS / GALLERY SECTION
+══════════════════════════════════ -->
+<section id="results" class="section">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="reveal section-label mb-4">תוצאות</div>
+      <h2 class="reveal delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-800 text-brand-white mb-6">
+        <span class="gradient-text">תוצאות</span> שמדברות
+      </h2>
+      <p class="reveal delay-200 font-sans text-brand-white/55 text-base md:text-lg max-w-xl mx-auto">
+        מתחרים שעברו את התהליך עם נטע עלו לבמה בביטחון מלא ועם פוזינג שסחף שופטים.
+      </p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+
+      <!-- Gallery items – Before/After -->
+      <div class="reveal delay-100 gallery-card rounded-2xl relative" style="aspect-ratio:4/5; background: linear-gradient(135deg,#161616,#1e1e1e); border:1px solid rgba(243,154,90,0.15);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(243,154,90,0.15);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-sans text-xs text-brand-white/50 tracking-wider">לפני / אחרי</p>
+            <p class="font-sans text-xs text-brand-orange mt-1 font-500">Classic Physique</p>
+          </div>
+        </div>
+        <div class="overlay absolute inset-0 rounded-2xl flex items-end p-5" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);">
+          <div>
+            <p class="font-serif text-base font-700 text-brand-white">טרנספורמציה מלאה</p>
+            <p class="font-sans text-xs text-brand-orange mt-1">8 שבועות ליווי</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video placeholder -->
+      <div class="reveal delay-200 gallery-card rounded-2xl relative md:row-span-1 cursor-pointer" style="aspect-ratio:4/5; background: linear-gradient(135deg,#141414,#1a1a1a); border:1px solid rgba(243,154,90,0.2);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6">
+          <!-- Play button -->
+          <div class="relative">
+            <div class="w-20 h-20 rounded-full flex items-center justify-center pulse-ring" style="background: linear-gradient(135deg, #F39A5A, #D4845A);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#0B0B0B" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="text-center">
+            <p class="font-serif text-lg font-700 text-brand-white">וידאו פוזינג</p>
+            <p class="font-sans text-xs text-brand-white/50 mt-1">צפה בסשן אמיתי</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal delay-300 gallery-card rounded-2xl relative" style="aspect-ratio:4/5; background: linear-gradient(135deg,#181818,#1c1c1c); border:1px solid rgba(243,154,90,0.15);">
+        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(243,154,90,0.15);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-sans text-xs text-brand-white/50 tracking-wider">גלריית תחרות</p>
+            <p class="font-sans text-xs text-brand-orange mt-1 font-500">Bodybuilding</p>
+          </div>
+        </div>
+        <div class="overlay absolute inset-0 rounded-2xl flex items-end p-5" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);">
+          <div>
+            <p class="font-serif text-base font-700 text-brand-white">ניצחון בתחרות</p>
+            <p class="font-sans text-xs text-brand-orange mt-1">מקום ראשון – Bodybuilding</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA under gallery -->
+    <div class="reveal text-center">
+      <a href="https://www.instagram.com/neta_leibowitz1" target="_blank" rel="noopener"
+         class="cta-ghost cursor-pointer inline-flex items-center gap-3 px-8 py-4 rounded-full font-sans font-600 text-sm tracking-wide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        צפה בעוד תוצאות באינסטגרם
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════
+     TESTIMONIALS SECTION
+══════════════════════════════════ -->
+<section id="testimonials" class="section" style="background: radial-gradient(ellipse 60% 50% at 0% 50%, rgba(243,154,90,0.04) 0%, transparent 70%);">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="reveal section-label mb-4">ביקורות</div>
+      <h2 class="reveal delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-800 text-brand-white mb-4">
+        מה אומרים <span class="gradient-text">המתחרים</span>
+      </h2>
+      <p class="reveal delay-200 font-sans text-brand-white/50 text-sm md:text-base">
+        עבדת איתי? נשמח לשמוע! השאר ביקורת וספר על החוויה שלך
+      </p>
+    </div>
+
+    <!-- Reviews display area -->
+    <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+      <!-- Reviews rendered by JS -->
+    </div>
+
+    <!-- Empty state (shown when no reviews) -->
+    <div id="reviews-empty" class="text-center py-14 mb-14 hidden">
+      <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4" style="background: rgba(243,154,90,0.1); border: 1px solid rgba(243,154,90,0.2);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.6" aria-hidden="true">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <p class="font-serif text-lg text-brand-white/40">עדיין אין ביקורות</p>
+      <p class="font-sans text-sm text-brand-white/25 mt-1">היה הראשון לשתף את החוויה שלך!</p>
+    </div>
+
+    <!-- ── Add Review Form ── -->
+    <div class="reveal">
+      <div class="glass rounded-3xl p-8 md:p-10" style="border: 1px solid rgba(243,154,90,0.2);">
+
+        <!-- Form header -->
+        <div class="flex items-center gap-4 mb-8">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, rgba(243,154,90,0.25), rgba(212,132,90,0.15));">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-700 text-brand-white">השאר ביקורת</h3>
+            <p class="font-sans text-xs text-brand-white/40 mt-0.5">הביקורת שלך עוזרת למתחרים אחרים לקבל החלטה</p>
+          </div>
+        </div>
+
+        <form id="review-form" novalidate onsubmit="submitReview(event)">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+
+            <!-- Name -->
+            <div>
+              <label for="r-name" class="block font-sans text-xs text-brand-white/55 mb-2 tracking-wide">שם *</label>
+              <input type="text" id="r-name" name="r-name" required placeholder="השם שלך"
+                class="form-input w-full rounded-xl px-4 py-3.5 font-sans text-sm" maxlength="40" />
+            </div>
+
+            <!-- Category -->
+            <div>
+              <label for="r-category" class="block font-sans text-xs text-brand-white/55 mb-2 tracking-wide">קטגוריה</label>
+              <select id="r-category" name="r-category"
+                class="form-input w-full rounded-xl px-4 py-3.5 font-sans text-sm cursor-pointer">
+                <option value="" class="bg-brand-gray">בחר קטגוריה</option>
+                <option value="Men's Physique" class="bg-brand-gray">Men's Physique</option>
+                <option value="Classic Physique" class="bg-brand-gray">Classic Physique</option>
+                <option value="Bodybuilding" class="bg-brand-gray">Bodybuilding</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Star rating -->
+          <div class="mb-5">
+            <label class="block font-sans text-xs text-brand-white/55 mb-3 tracking-wide">דירוג *</label>
+            <div class="flex gap-2 flex-row-reverse justify-end" id="star-picker" role="radiogroup" aria-label="דירוג בכוכבים">
+              <button type="button" data-val="5" class="star-btn text-3xl text-brand-white/20 transition-all duration-150 cursor-pointer hover:scale-110 focus-visible:ring-2 focus-visible:ring-brand-orange rounded" aria-label="5 כוכבים">★</button>
+              <button type="button" data-val="4" class="star-btn text-3xl text-brand-white/20 transition-all duration-150 cursor-pointer hover:scale-110 focus-visible:ring-2 focus-visible:ring-brand-orange rounded" aria-label="4 כוכבים">★</button>
+              <button type="button" data-val="3" class="star-btn text-3xl text-brand-white/20 transition-all duration-150 cursor-pointer hover:scale-110 focus-visible:ring-2 focus-visible:ring-brand-orange rounded" aria-label="3 כוכבים">★</button>
+              <button type="button" data-val="2" class="star-btn text-3xl text-brand-white/20 transition-all duration-150 cursor-pointer hover:scale-110 focus-visible:ring-2 focus-visible:ring-brand-orange rounded" aria-label="2 כוכבים">★</button>
+              <button type="button" data-val="1" class="star-btn text-3xl text-brand-white/20 transition-all duration-150 cursor-pointer hover:scale-110 focus-visible:ring-2 focus-visible:ring-brand-orange rounded" aria-label="כוכב 1">★</button>
+            </div>
+            <input type="hidden" id="r-rating" name="r-rating" value="0" />
+            <p id="star-error" class="font-sans text-xs text-red-400 mt-2 hidden">אנא בחר דירוג</p>
+          </div>
+
+          <!-- Review text -->
+          <div class="mb-7">
+            <label for="r-text" class="block font-sans text-xs text-brand-white/55 mb-2 tracking-wide">הביקורת שלך *</label>
+            <textarea id="r-text" name="r-text" rows="4" required maxlength="400"
+              placeholder="ספר על החוויה שלך – מה למדת, איך זה עזר לך על הבמה..."
+              class="form-input w-full rounded-xl px-4 py-3.5 font-sans text-sm resize-none"></textarea>
+            <div class="flex justify-between mt-1">
+              <span id="char-error" class="font-sans text-xs text-red-400 hidden">אנא כתוב ביקורת</span>
+              <span id="char-count" class="font-sans text-xs text-brand-white/25 mr-auto">0 / 400</span>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="review-submit"
+            class="cta-primary cursor-pointer w-full py-4 rounded-xl font-sans font-700 text-base text-white tracking-wide focus-visible:ring-2 focus-visible:ring-brand-orange">
+            פרסם ביקורת
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════
+     FAQ SECTION
+══════════════════════════════════ -->
+<section id="faq" class="section">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="reveal section-label mb-4">שאלות נפוצות</div>
+      <h2 class="reveal delay-100 font-serif text-4xl md:text-5xl font-800 text-brand-white mb-6">
+        יש לך <span class="gradient-text">שאלות</span>?
+      </h2>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="space-y-4" id="faq-container">
+
+      <!-- Q1 -->
+      <div class="reveal delay-100 glass rounded-2xl overflow-hidden" style="border: 1px solid rgba(243,154,90,0.15);">
+        <button class="faq-btn w-full flex items-center justify-between p-6 text-right cursor-pointer hover:bg-white/5 transition-colors" aria-expanded="false">
+          <span class="font-sans font-600 text-brand-white text-sm sm:text-base">כמה זמן לפני תחרות להתחיל?</span>
+          <svg class="faq-icon flex-shrink-0 mr-4 transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <div class="px-6 pb-6 font-sans text-sm text-brand-white/65 leading-relaxed">
+            אני ממליצה להתחיל לפחות <strong class="text-brand-orange">8–12 שבועות</strong> לפני יום התחרות. זה מספיק זמן לבנות רוטינה מושלמת, לתקן טכניקה ולחדד עד לרמת תחרות. עם זאת, גם אם אתה מגיע כמה שבועות לפני – אפשר לעשות שינוי משמעותי.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="reveal delay-200 glass rounded-2xl overflow-hidden" style="border: 1px solid rgba(243,154,90,0.15);">
+        <button class="faq-btn w-full flex items-center justify-between p-6 text-right cursor-pointer hover:bg-white/5 transition-colors" aria-expanded="false">
+          <span class="font-sans font-600 text-brand-white text-sm sm:text-base">האם זה אונליין?</span>
+          <svg class="faq-icon flex-shrink-0 mr-4 transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <div class="px-6 pb-6 font-sans text-sm text-brand-white/65 leading-relaxed">
+            כן! השיעורים מתקיימים גם <strong class="text-brand-orange">אונליין בוידאו קול</strong> וגם פרונטלי, לפי מה שנוח לך. האונליין עובד מצוין – אני רואה אותך, מסתכלת, מתקנת ומדריכה בזמן אמת. לא צריך להגיע פיזית.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="reveal delay-300 glass rounded-2xl overflow-hidden" style="border: 1px solid rgba(243,154,90,0.15);">
+        <button class="faq-btn w-full flex items-center justify-between p-6 text-right cursor-pointer hover:bg-white/5 transition-colors" aria-expanded="false">
+          <span class="font-sans font-600 text-brand-white text-sm sm:text-base">מתאים למתחילים?</span>
+          <svg class="faq-icon flex-shrink-0 mr-4 transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <div class="px-6 pb-6 font-sans text-sm text-brand-white/65 leading-relaxed">
+            בהחלט! בעצם, מי שמתחיל מוקדם – <strong class="text-brand-orange">מרוויח הכי הרבה</strong>. אם זו התחרות הראשונה שלך, זה בדיוק הזמן לבנות הכל נכון מהבסיס. אני עובדת עם מתחילים ומנוסים כאחד ומתאימה את הקצב לרמה שלך.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="reveal delay-100 glass rounded-2xl overflow-hidden" style="border: 1px solid rgba(243,154,90,0.15);">
+        <button class="faq-btn w-full flex items-center justify-between p-6 text-right cursor-pointer hover:bg-white/5 transition-colors" aria-expanded="false">
+          <span class="font-sans font-600 text-brand-white text-sm sm:text-base">כמה שיעורים צריך?</span>
+          <svg class="faq-icon flex-shrink-0 mr-4 transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <div class="px-6 pb-6 font-sans text-sm text-brand-white/65 leading-relaxed">
+            זה תלוי בניסיון שלך ובתחרות. בממוצע, <strong class="text-brand-orange">4–8 שיעורים</strong> מספיקים לרוב המתחרים לבנות רוטינה חזקה. עם מסלול הליווי המלא עד התחרות – אנחנו עובדים ביחד עד שאתה מוכן ב-100%, ללא הגבלת שיעורים.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="reveal delay-200 glass rounded-2xl overflow-hidden" style="border: 1px solid rgba(243,154,90,0.15);">
+        <button class="faq-btn w-full flex items-center justify-between p-6 text-right cursor-pointer hover:bg-white/5 transition-colors" aria-expanded="false">
+          <span class="font-sans font-600 text-brand-white text-sm sm:text-base">לאיזה קטגוריות מתמחה הפוזינג?</span>
+          <svg class="faq-icon flex-shrink-0 mr-4 transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <div class="px-6 pb-6 font-sans text-sm text-brand-white/65 leading-relaxed">
+            אני עובד עם גברים בקטגוריות: <strong class="text-brand-orange">Men's Physique, Classic Physique, Bodybuilding</strong>. לכל קטגוריה יש דרישות ייחודיות, ואני מתאים את הפרוטוקול בדיוק לקטגוריה שלך.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════
+     CONTACT SECTION
+══════════════════════════════════ -->
+<section id="contact" class="section" style="background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(243,154,90,0.06) 0%, #0B0B0B 70%);">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <div class="reveal section-label mb-4">צור קשר</div>
+      <h2 class="reveal delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-800 text-brand-white mb-6">
+        מוכן <span class="gradient-text">לנצח</span>?
+      </h2>
+      <p class="reveal delay-200 font-sans text-brand-white/55 text-base md:text-lg max-w-xl mx-auto">
+        בוא נדבר. שלח הודעה ונקבע את השיעור הראשון שלך.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Left: Contact Info -->
+      <div class="space-y-8">
+
+        <!-- WhatsApp CTA -->
+        <div class="reveal">
+          <a href="https://wa.me/972XXXXXXXXX" target="_blank" rel="noopener"
+             class="whatsapp-btn cursor-pointer flex items-center justify-center gap-4 w-full py-5 px-8 rounded-2xl font-sans font-700 text-lg text-white tracking-wide"
+             aria-label="פתח שיחת וואטסאפ עם VK Posing Coach">
+            <!-- WhatsApp SVG icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+            </svg>
+            שלח הודעה בוואטסאפ
+          </a>
+          <p class="font-sans text-xs text-brand-white/35 text-center mt-3 tracking-wide">
+            זמן תגובה ממוצע: עד שעה
+          </p>
+        </div>
+
+        <!-- Instagram -->
+        <div class="reveal delay-100">
+          <a href="https://www.instagram.com/neta_leibowitz1" target="_blank" rel="noopener"
+             class="flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 hover:bg-white/5 group cursor-pointer"
+             style="border: 1px solid rgba(243,154,90,0.15);">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-sans font-600 text-brand-white text-sm group-hover:text-brand-orange transition-colors">@neta_leibowitz1</div>
+              <div class="font-sans text-xs text-brand-white/45 mt-0.5">עקבו אחרינו באינסטגרם</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.5)" stroke-width="2" class="mr-auto group-hover:stroke-brand-orange transition-colors" style="margin-right: auto; transform: rotate(180deg);" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Contact details -->
+        <div class="reveal delay-200 space-y-4">
+          <div class="flex items-center gap-4 p-4 rounded-xl" style="border: 1px solid rgba(255,255,255,0.05);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" class="flex-shrink-0" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span class="font-sans text-sm text-brand-white/65">vkposingcoach@gmail.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="reveal delay-200">
+        <form class="glass rounded-3xl p-8 space-y-5" style="border: 1px solid rgba(243,154,90,0.15);" onsubmit="handleFormSubmit(event)" novalidate>
+          <h3 class="font-serif text-xl font-700 text-brand-white mb-6">שלח הודעה</h3>
+
+          <div>
+            <label for="name" class="block font-sans text-xs text-brand-white/55 mb-2 tracking-wide">שם מלא *</label>
+            <input type="text" id="name" name="name" required placeholder="השם שלך"
+              class="form-input w-full rounded-xl px-4 py-3.5 font-sans text-sm" />
+          </div>
+
+          <div>
+            <label for="phone" class="block font-sans text-xs text-brand-white/55 mb-2 tracking-wide">טלפון *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="05X-XXXXXXX"
+              class="form-input w-full rounded-xl px-4 py-3.5 font-sans text-sm" />
+          </div>
+
+          <div>
+            <label for="category" class="block font-sans text-xs text-brand-white/55 mb-2 tracking-wide">קטגוריה</label>
+            <select id="category" name="category" class="form-input w-full rounded-xl px-4 py-3.5 font-sans text-sm cursor-pointer">
+              <option value="" class="bg-brand-gray">בחר קטגוריה</option>
+              <option value="classic" class="bg-brand-gray">Classic Physique</option>
+              <option value="mens" class="bg-brand-gray">Men's Physique</option>
+              <option value="bodybuilding" class="bg-brand-gray">Bodybuilding</option>
+
+              <option value="other" class="bg-brand-gray">אחר</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block font-sans text-xs text-brand-white/55 mb-2 tracking-wide">הודעה</label>
+            <textarea id="message" name="message" rows="4" placeholder="ספר לי על התחרות שלך ומה אתה מחפש..."
+              class="form-input w-full rounded-xl px-4 py-3.5 font-sans text-sm resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+            class="cta-primary cursor-pointer w-full py-4 rounded-xl font-sans font-700 text-base text-white tracking-wide focus-visible:ring-2 focus-visible:ring-brand-orange">
+            שלח הודעה
+          </button>
+
+          <p class="font-sans text-xs text-brand-white/30 text-center">
+            המידע שלך מאובטח ולא יועבר לגורמים חיצוניים
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider" aria-hidden="true"></div>
+
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer class="py-16 px-4 sm:px-6 lg:px-8" style="background: #080808;">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Top -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <!-- Footer Logo Image -->
+          <img src="logo.png" alt="VK Posing Coach Logo"
+               width="40" height="40"
+               class="object-contain"
+               style="filter: drop-shadow(0 0 6px rgba(243,154,90,0.3));" />
+          <div>
+            <div class="font-serif font-800 text-brand-white tracking-widest uppercase leading-none">VK POSING COACH</div>
+            <div class="font-sans text-xs text-brand-orange mt-0.5 tracking-wider">נטע ליבוביטץ</div>
+          </div>
+        </div>
+        <p class="font-sans text-sm text-brand-white/45 leading-relaxed max-w-xs">
+          ליווי פוזינג מקצועי לבמת פיתוח הגוף. כי על הבמה – רק מי שמתכונן מנצח.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-serif text-sm font-700 text-brand-orange tracking-widest uppercase mb-5">ניווט מהיר</h4>
+        <ul class="space-y-3">
+          <li><a href="#about"        class="font-sans text-sm text-brand-white/50 hover:text-brand-orange transition-colors cursor-pointer">אודות</a></li>
+          <li><a href="#pricing"      class="font-sans text-sm text-brand-white/50 hover:text-brand-orange transition-colors cursor-pointer">מסלולים ומחירים</a></li>
+          <li><a href="#results"      class="font-sans text-sm text-brand-white/50 hover:text-brand-orange transition-colors cursor-pointer">תוצאות</a></li>
+          <li><a href="#testimonials" class="font-sans text-sm text-brand-white/50 hover:text-brand-orange transition-colors cursor-pointer">ביקורות</a></li>
+          <li><a href="#faq"          class="font-sans text-sm text-brand-white/50 hover:text-brand-orange transition-colors cursor-pointer">שאלות נפוצות</a></li>
+          <li><a href="#contact"      class="font-sans text-sm text-brand-white/50 hover:text-brand-orange transition-colors cursor-pointer">צור קשר</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h4 class="font-serif text-sm font-700 text-brand-orange tracking-widest uppercase mb-5">עקבו אחרינו</h4>
+        <div class="flex gap-4 mb-6">
+          <a href="https://www.instagram.com/neta_leibowitz1" target="_blank" rel="noopener"
+             class="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer"
+             style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);"
+             aria-label="אינסטגרם של VK Posing Coach">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2.2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2.5"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/972XXXXXXXXX" target="_blank" rel="noopener"
+             class="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer"
+             style="background: #25D366;"
+             aria-label="וואטסאפ של VK Posing Coach">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+            </svg>
+          </a>
+        </div>
+        <div class="font-sans text-xs text-brand-white/35 leading-relaxed">
+          Men's Physique · Classic Physique · Bodybuilding
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="divider mb-8" aria-hidden="true"></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-sans text-xs text-brand-white/25 tracking-wide">
+        © 2026 VK Posing Coach – נטע ליבוביטץ. כל הזכויות שמורות.
+      </p>
+      <p class="font-sans text-xs text-brand-white/20 tracking-wide">
+        POSING THAT WINS TROPHIES
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+  // ── Particle System ──
+  (function() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], animId;
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(init) {
+        this.x = Math.random() * W;
+        this.y = init ? Math.random() * H : H + 10;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedY = -(Math.random() * 0.6 + 0.2);
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.life = 0;
+        this.maxLife = Math.random() * 300 + 200;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+        this.life++;
+        const progress = this.life / this.maxLife;
+        this.currentOpacity = this.opacity * Math.sin(progress * Math.PI);
+        if (this.life >= this.maxLife || this.y < -10) this.reset(false);
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.currentOpacity);
+        ctx.fillStyle = '#F39A5A';
+        ctx.shadowColor = '#F39A5A';
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function init() {
+      resize();
+      particles = Array.from({ length: 80 }, () => new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => { p.update(); p.draw(); });
+      animId = requestAnimationFrame(animate);
+    }
+
+    const ro = new ResizeObserver(() => { resize(); });
+    ro.observe(canvas.parentElement);
+    init();
+    animate();
+
+    // Respect reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cancelAnimationFrame(animId);
+      ctx.clearRect(0, 0, W, H);
+    }
+  })();
+
+
+  // ── Navbar scroll effect ──
+  (function() {
+    const nav = document.getElementById('navbar');
+    function updateNav() {
+      if (window.scrollY > 40) {
+        nav.style.background = 'rgba(11,11,11,0.92)';
+        nav.style.backdropFilter = 'blur(20px)';
+        nav.style.webkitBackdropFilter = 'blur(20px)';
+        nav.style.borderBottom = '1px solid rgba(243,154,90,0.1)';
+      } else {
+        nav.style.background = 'rgba(11,11,11,0)';
+        nav.style.backdropFilter = 'none';
+        nav.style.webkitBackdropFilter = 'none';
+        nav.style.borderBottom = 'none';
+      }
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+  })();
+
+
+  // ── Mobile menu toggle ──
+  (function() {
+    const btn  = document.getElementById('mobile-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const lines = btn.querySelectorAll('.hamburger-line');
+    let open = false;
+
+    btn.addEventListener('click', () => {
+      open = !open;
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+      if (open) {
+        lines[0].style.transform = 'translateY(8px) rotate(45deg)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+        lines[2].style.width = '24px';
+      } else {
+        lines[0].style.transform = '';
+        lines[1].style.opacity = '';
+        lines[2].style.transform = '';
+        lines[2].style.width = '';
+      }
+    });
+
+    // Close on link click
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        open = false;
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+        lines.forEach(l => { l.style.transform=''; l.style.opacity=''; l.style.width=''; });
+      });
+    });
+  })();
+
+
+  // ── Scroll reveal (Intersection Observer) ──
+  (function() {
+    const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    if (!window.IntersectionObserver) {
+      els.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => obs.observe(el));
+  })();
+
+
+  // ── FAQ Accordion ──
+  (function() {
+    const btns = document.querySelectorAll('.faq-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const icon   = btn.querySelector('.faq-icon');
+        const isOpen = answer.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+        document.querySelectorAll('.faq-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+
+        // Open clicked if it was closed
+        if (!isOpen) {
+          answer.classList.add('open');
+          icon.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  })();
+
+
+  // ── Form submit handler ──
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn  = form.querySelector('button[type="submit"]');
+    const name = form.querySelector('#name').value.trim();
+    const phone = form.querySelector('#phone').value.trim();
+
+    if (!name || !phone) {
+      // Shake animation
+      form.style.animation = 'none';
+      setTimeout(() => {
+        if (!name) form.querySelector('#name').style.borderColor = '#ef4444';
+        if (!phone) form.querySelector('#phone').style.borderColor = '#ef4444';
+      }, 0);
+      return;
+    }
+
+    btn.textContent = 'שולח...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    // Simulate send
+    setTimeout(() => {
+      btn.textContent = 'ההודעה נשלחה! נחזור אליך בקרוב';
+      btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+      btn.style.opacity = '1';
+      form.reset();
+    }, 1500);
+  }
+
+
+
+  // ══════════════════════════════════
+  // REVIEWS SYSTEM
+  // ══════════════════════════════════
+
+  // ── Star picker ──
+  (function() {
+    var stars = document.querySelectorAll('.star-btn');
+    var input = document.getElementById('r-rating');
+    if (!stars.length) return;
+
+    function paintStars(val) {
+      stars.forEach(function(s) {
+        var v = parseInt(s.dataset.val);
+        s.style.color = v <= val ? '#F39A5A' : 'rgba(255,255,255,0.15)';
+        s.style.textShadow = v <= val ? '0 0 8px rgba(243,154,90,0.6)' : 'none';
+      });
+    }
+
+    stars.forEach(function(star) {
+      star.addEventListener('click', function() {
+        var val = parseInt(star.dataset.val);
+        input.value = val;
+        paintStars(val);
+        document.getElementById('star-error').classList.add('hidden');
+      });
+      star.addEventListener('mouseenter', function() { paintStars(parseInt(star.dataset.val)); });
+      star.addEventListener('mouseleave', function() { paintStars(parseInt(input.value) || 0); });
+    });
+  })();
+
+  // ── Char counter ──
+  (function() {
+    var ta = document.getElementById('r-text');
+    var counter = document.getElementById('char-count');
+    if (!ta) return;
+    ta.addEventListener('input', function() { counter.textContent = ta.value.length + ' / 400'; });
+  })();
+
+  // ── Escape HTML helper ──
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ── Render reviews from localStorage ──
+  function renderReviews() {
+    var grid  = document.getElementById('reviews-grid');
+    var empty = document.getElementById('reviews-empty');
+    if (!grid) return;
+    var reviews = JSON.parse(localStorage.getItem('vk_reviews') || '[]');
+    grid.innerHTML = '';
+    if (reviews.length === 0) { empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+
+    reviews.slice().reverse().forEach(function(r, i) {
+      var filled = '';
+      for (var x = 1; x <= 5; x++) filled += (x <= r.rating ? '★' : '☆');
+      var initial = r.name.trim().charAt(0).toUpperCase();
+      var card = document.createElement('div');
+      card.className = 'testimonial-card glass rounded-2xl p-7 reveal';
+      card.setAttribute('style', 'border:1px solid rgba(243,154,90,0.14);');
+      var catHtml = r.category ? '<div class="font-sans text-xs text-brand-orange mt-0.5">' + escHtml(r.category) + '</div>' : '';
+      card.innerHTML =
+        '<div style="color:#F39A5A;font-size:1.15rem;letter-spacing:3px;margin-bottom:14px;" aria-label="' + r.rating + ' כוכבים">' + filled + '</div>' +
+        '<p class="font-sans text-sm leading-relaxed mb-6 italic" style="color:rgba(245,245,245,0.72);">&ldquo;' + escHtml(r.text) + '&rdquo;</p>' +
+        '<div class="flex items-center gap-3">' +
+          '<div class="w-10 h-10 rounded-full flex items-center justify-center font-serif font-700 text-sm text-white flex-shrink-0" style="background:linear-gradient(135deg,#F39A5A,#D4845A);">' + escHtml(initial) + '</div>' +
+          '<div><div class="font-sans text-sm font-600 text-brand-white">' + escHtml(r.name) + '</div>' + catHtml + '</div>' +
+        '</div>';
+      grid.appendChild(card);
+      requestAnimationFrame(function() { requestAnimationFrame(function() { card.classList.add('visible'); }); });
+    });
+  }
+
+  // ── Submit review ──
+  function submitReview(e) {
+    e.preventDefault();
+    var name     = document.getElementById('r-name').value.trim();
+    var rating   = parseInt(document.getElementById('r-rating').value || '0');
+    var text     = document.getElementById('r-text').value.trim();
+    var category = document.getElementById('r-category').value;
+    var valid    = true;
+
+    var nameInput = document.getElementById('r-name');
+    if (!name) { nameInput.style.borderColor = '#ef4444'; valid = false; }
+    else { nameInput.style.borderColor = ''; }
+
+    if (rating === 0) { document.getElementById('star-error').classList.remove('hidden'); valid = false; }
+    else { document.getElementById('star-error').classList.add('hidden'); }
+
+    var ta = document.getElementById('r-text');
+    if (!text) { ta.style.borderColor = '#ef4444'; document.getElementById('char-error').classList.remove('hidden'); valid = false; }
+    else { ta.style.borderColor = ''; document.getElementById('char-error').classList.add('hidden'); }
+
+    if (!valid) return;
+
+    var reviews = JSON.parse(localStorage.getItem('vk_reviews') || '[]');
+    reviews.push({ name: name, rating: rating, text: text, category: category, date: Date.now() });
+    localStorage.setItem('vk_reviews', JSON.stringify(reviews));
+
+    var btn = document.getElementById('review-submit');
+    btn.textContent = 'תודה! הביקורת פורסמה ✓';
+    btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+    btn.disabled = true;
+
+    document.getElementById('r-rating').value = '0';
+    document.querySelectorAll('.star-btn').forEach(function(s) { s.style.color = 'rgba(255,255,255,0.15)'; s.style.textShadow = 'none'; });
+    document.getElementById('review-form').reset();
+    document.getElementById('char-count').textContent = '0 / 400';
+
+    renderReviews();
+    setTimeout(function() { document.getElementById('reviews-grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
+    setTimeout(function() { btn.textContent = 'פרסם ביקורת'; btn.style.background = ''; btn.disabled = false; }, 3500);
+  }
+
+  // ── Init reviews on page load ──
+  renderReviews();
+
+
+  // ── Active nav link highlight ──
+  (function() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${id}`
+              ? '#F39A5A'
+              : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => obs.observe(s));
+  })();
+
+
+  // ── Smooth pricing card order on mobile ──
+  (function() {
+    if (window.innerWidth < 768) {
+      const pricingGrid = document.querySelector('#pricing .grid');
+      if (pricingGrid) {
+        const cards = pricingGrid.querySelectorAll('.pricing-card');
+        // Reorder: featured first on mobile
+        cards.forEach((card, i) => {
+          if (card.classList.contains('featured')) {
+            card.style.order = '-1';
+          }
+        });
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
