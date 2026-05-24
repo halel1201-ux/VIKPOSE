@@ -353,6 +353,43 @@
       height: 2px;
       background: linear-gradient(90deg, #F39A5A, transparent);
     }
+
+    /* ── Gallery: image/video present vs missing ── */
+    .gallery-card img,
+    .gallery-card video { display: block; }
+    .gallery-card .img-placeholder,
+    .gallery-card .vid-placeholder { display: none; }
+
+    .gallery-card.img-missing img { display: none; }
+    .gallery-card.img-missing .img-placeholder { display: flex !important; }
+    .gallery-card.vid-missing video { display: none; }
+    .gallery-card.vid-missing .vid-placeholder { display: flex !important; }
+
+    /* When no src loaded yet (file missing), show placeholder by default */
+    .gallery-card img[src="photo1.jpg"]:not([complete]),
+    .gallery-card img[src="photo2.jpg"]:not([complete]),
+    .gallery-card img[src="photo3.jpg"]:not([complete]) { min-height: 100%; }
+
+    /* ── Lightbox ── */
+    #lightbox { animation: lb-in 0.25s ease; }
+    @keyframes lb-in { from { opacity:0; } to { opacity:1; } }
+    #lightbox.closing { animation: lb-out 0.2s ease forwards; }
+    @keyframes lb-out { from { opacity:1; } to { opacity:0; } }
+
+    #lightbox-content img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    }
+    #lightbox-content video {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      background: #000;
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -676,98 +713,156 @@
       </p>
     </div>
 
-    <!-- Pricing Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+    <!-- ── שיעור בודד – Top Single Card ── -->
+    <div class="reveal mb-8">
+      <div class="pricing-card glass rounded-3xl p-8 md:p-10 relative overflow-hidden" style="border: 1px solid rgba(243,154,90,0.18);">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
 
-      <!-- Card 1: Single Session -->
+          <!-- Left: info -->
+          <div>
+            <div class="font-sans text-xs tracking-widest text-brand-muted uppercase mb-3 font-600">שיעור בודד</div>
+            <h3 class="font-serif text-3xl md:text-4xl font-900 text-brand-white mb-2">שיעור פוזינג אישי</h3>
+            <p class="font-sans text-sm text-brand-white/50 mb-6">משך שיעור: <span class="text-brand-orange font-600">60–90 דקות</span></p>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="font-sans text-sm text-brand-white/75">עבודה על פוזות חובה</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="font-sans text-sm text-brand-white/75">מעברים ופלואו</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="font-sans text-sm text-brand-white/75">נוכחות במה וביטחון</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="font-sans text-sm text-brand-white/75">התאמה אישית לקטגוריה</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span class="font-sans text-sm text-brand-white/75">צילום ווידאו לאחר השיעור</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: price + CTA -->
+          <div class="flex flex-col items-center text-center gap-6">
+            <div>
+              <div class="font-sans text-xs text-brand-white/35 tracking-widest uppercase mb-1">מחיר לשיעור</div>
+              <div class="flex items-start justify-center gap-1">
+                <span class="font-serif text-7xl md:text-8xl font-900 gradient-text leading-none">300</span>
+                <span class="font-serif text-3xl font-700 gradient-text mt-2">₪</span>
+              </div>
+            </div>
+            <a href="#contact" class="cta-primary cursor-pointer px-10 py-4 rounded-full font-sans font-700 text-base text-white tracking-wide w-full max-w-xs text-center">
+              קבע שיעור עכשיו
+            </a>
+            <p class="font-sans text-xs text-brand-white/30">אונליין / פרונטלי</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── חבילות פוזינג – 3 Cards ── -->
+    <div class="reveal text-center mb-10">
+      <div class="inline-flex items-center gap-4">
+        <div class="h-px w-16" style="background:linear-gradient(90deg,transparent,rgba(243,154,90,0.4));" aria-hidden="true"></div>
+        <span class="font-sans text-xs tracking-widest text-brand-orange uppercase font-600">חבילות פוזינג</span>
+        <div class="h-px w-16" style="background:linear-gradient(90deg,rgba(243,154,90,0.4),transparent);" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+
+      <!-- Package 1: 3 שיעורים -->
       <div class="reveal delay-100 pricing-card glass rounded-3xl p-8 flex flex-col" style="border: 1px solid rgba(243,154,90,0.15);">
-        <div class="mb-6">
-          <div class="font-sans text-xs tracking-widest text-brand-muted uppercase mb-2 font-600">מסלול בסיס</div>
-          <h3 class="font-serif text-2xl font-800 text-brand-white mb-1">שיעור בודד</h3>
-          <p class="font-sans text-sm text-brand-white/50">מושלם לטעימה ולהתחלה</p>
+        <!-- Icon -->
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background: linear-gradient(135deg,rgba(243,154,90,0.18),rgba(212,132,90,0.1));">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="mb-5">
+          <div class="font-sans text-xs tracking-widest text-brand-muted uppercase mb-2 font-600">חבילה בסיסית</div>
+          <h3 class="font-serif text-2xl font-800 text-brand-white mb-1">3 שיעורים</h3>
+          <p class="font-sans text-xs text-brand-white/40">מתאים למתחרים בתחילת הכנה</p>
         </div>
 
         <!-- Price -->
-        <div class="mb-8 pb-8" style="border-bottom: 1px solid rgba(243,154,90,0.15);">
-          <div class="flex items-baseline gap-2 justify-center">
-            <!-- Replace [PRICE] with actual price -->
-            <span class="font-serif text-5xl font-900 gradient-text" id="price-1">[מחיר]</span>
-            <span class="font-sans text-sm text-brand-white/40">₪</span>
+        <div class="mb-6 pb-6" style="border-bottom: 1px solid rgba(243,154,90,0.12);">
+          <div class="flex items-start justify-center gap-1">
+            <span class="font-serif text-5xl font-900 gradient-text leading-none">750</span>
+            <span class="font-serif text-xl font-700 gradient-text mt-1">₪</span>
           </div>
-          <p class="font-sans text-xs text-brand-white/40 text-center mt-2">לשיעור אחד</p>
+          <p class="font-sans text-xs text-brand-white/35 text-center mt-1.5">₪250 לשיעור</p>
         </div>
 
         <!-- Features -->
-        <ul class="flex-1 space-y-4 mb-8">
+        <ul class="flex-1 space-y-3.5 mb-8">
           <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">שיעור פוזינג אישי</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/70">מתאים למתחרים בתחילת הכנה</span>
           </li>
           <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">תיקון טכניקה</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/70">בניית בסיס נכון</span>
           </li>
           <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">עבודה על מעברים</span>
-          </li>
-          <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">משך: 60 דקות</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/70">שיפור שליטה ויציבות</span>
           </li>
         </ul>
 
         <a href="#contact" class="cta-ghost cursor-pointer block text-center px-6 py-3.5 rounded-full font-sans font-600 text-sm tracking-wide">
-          התחל עכשיו
+          בחר חבילה
         </a>
       </div>
 
-      <!-- Card 2: 5 Sessions (Featured) -->
+      <!-- Package 2: 5 שיעורים – FEATURED -->
       <div class="reveal delay-200 pricing-card featured rounded-3xl p-8 flex flex-col relative overflow-hidden">
-        <!-- Shimmer effect -->
         <div class="shimmer absolute inset-0" aria-hidden="true"></div>
         <!-- Badge -->
-        <div class="absolute top-6 left-6">
-          <span class="badge-recommended">מומלץ למתחרים</span>
+        <div class="absolute top-5 left-5">
+          <span class="badge-recommended">הכי פופולרי</span>
         </div>
 
         <div class="relative z-10 flex flex-col h-full">
-          <div class="mb-6 mt-6">
-            <div class="font-sans text-xs tracking-widest text-brand-orange uppercase mb-2 font-600">מסלול מומלץ</div>
-            <h3 class="font-serif text-3xl font-900 text-brand-white mb-1">ליווי ללא הגבלה</h3>
-            <p class="font-sans text-sm text-brand-white/60">עד יום התחרות</p>
+          <!-- Icon -->
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 mt-4" style="background: rgba(243,154,90,0.2);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div class="mb-5">
+            <div class="font-sans text-xs tracking-widest text-brand-orange uppercase mb-2 font-600">הכי מומלץ</div>
+            <h3 class="font-serif text-3xl font-900 text-brand-white mb-1">5 שיעורים</h3>
+            <p class="font-sans text-xs text-brand-white/50">שכלול מלא של הפוזינג</p>
           </div>
 
           <!-- Price -->
-          <div class="mb-8 pb-8" style="border-bottom: 1px solid rgba(243,154,90,0.25);">
-            <div class="flex items-baseline gap-2 justify-center">
-              <span class="font-serif text-6xl font-900 gradient-text" id="price-3">[מחיר]</span>
-              <span class="font-sans text-sm text-brand-white/40">₪</span>
+          <div class="mb-6 pb-6" style="border-bottom: 1px solid rgba(243,154,90,0.25);">
+            <div class="flex items-start justify-center gap-1">
+              <span class="font-serif text-6xl font-900 gradient-text leading-none">1,150</span>
+              <span class="font-serif text-2xl font-700 gradient-text mt-1.5">₪</span>
             </div>
-            <p class="font-sans text-xs text-brand-white/50 text-center mt-2">ליווי מלא עד התחרות</p>
+            <p class="font-sans text-xs text-brand-white/45 text-center mt-1.5">₪230 לשיעור</p>
           </div>
 
           <!-- Features -->
-          <ul class="flex-1 space-y-4 mb-8">
+          <ul class="flex-1 space-y-3.5 mb-8">
             <li class="flex items-center gap-3">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span class="font-sans text-sm text-brand-white/85 font-500">שיעורים ללא הגבלה</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">דייק פוזות</span>
             </li>
             <li class="flex items-center gap-3">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span class="font-sans text-sm text-brand-white/85 font-500">מעקב רציף</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">מעברים חלקים</span>
             </li>
             <li class="flex items-center gap-3">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span class="font-sans text-sm text-brand-white/85 font-500">תמיכה מלאה עד יום התחרות</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span class="font-sans text-sm text-brand-white/85 font-500">התאמה אישית לפי קטגוריה</span>
-            </li>
-            <li class="flex items-center gap-3">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span class="font-sans text-sm text-brand-white/85 font-500">חידוד פוזינג שבועי</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span class="font-sans text-sm text-brand-white/85 font-500">עבודה על הצגה מלאה לבמה</span>
             </li>
           </ul>
 
@@ -777,40 +872,46 @@
         </div>
       </div>
 
-      <!-- Card 3: 5-Pack -->
+      <!-- Package 3: 10 שיעורים -->
       <div class="reveal delay-300 pricing-card glass rounded-3xl p-8 flex flex-col" style="border: 1px solid rgba(243,154,90,0.15);">
-        <div class="mb-6">
-          <div class="font-sans text-xs tracking-widest text-brand-muted uppercase mb-2 font-600">חבילת שיעורים</div>
-          <h3 class="font-serif text-2xl font-800 text-brand-white mb-1">חבילת 5 שיעורים</h3>
-          <p class="font-sans text-sm text-brand-white/50">התקדמות עקבית ומובנית</p>
+        <!-- Icon -->
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style="background: linear-gradient(135deg,rgba(243,154,90,0.18),rgba(212,132,90,0.1));">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+          </svg>
+        </div>
+        <div class="mb-5">
+          <div class="font-sans text-xs tracking-widest text-brand-muted uppercase mb-2 font-600">חבילת פרמיום</div>
+          <h3 class="font-serif text-2xl font-800 text-brand-white mb-1">10 שיעורים</h3>
+          <p class="font-sans text-xs text-brand-white/40">ליווי מלא לאורך ההכנה</p>
         </div>
 
         <!-- Price -->
-        <div class="mb-8 pb-8" style="border-bottom: 1px solid rgba(243,154,90,0.15);">
-          <div class="flex items-baseline gap-2 justify-center">
-            <span class="font-serif text-5xl font-900 gradient-text" id="price-2">[מחיר]</span>
-            <span class="font-sans text-sm text-brand-white/40">₪</span>
+        <div class="mb-6 pb-6" style="border-bottom: 1px solid rgba(243,154,90,0.12);">
+          <div class="flex items-start justify-center gap-1">
+            <span class="font-serif text-5xl font-900 gradient-text leading-none">2,000</span>
+            <span class="font-serif text-xl font-700 gradient-text mt-1">₪</span>
           </div>
-          <p class="font-sans text-xs text-brand-white/40 text-center mt-2">עבור 5 שיעורים</p>
+          <p class="font-sans text-xs text-brand-white/35 text-center mt-1.5">₪200 לשיעור</p>
         </div>
 
         <!-- Features -->
-        <ul class="flex-1 space-y-4 mb-8">
+        <ul class="flex-1 space-y-3.5 mb-8">
           <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">5 שיעורים אישיים</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/70">ליווי מלא לאורך ההכנה</span>
           </li>
           <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">בניית רוטינת פוזינג</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/70">תיקונים שוטפים</span>
           </li>
           <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">ליווי עד שיפור מלא</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/70">בניית רוטינה אישית</span>
           </li>
           <li class="flex items-center gap-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            <span class="font-sans text-sm text-brand-white/75">תיקונים אישיים</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="font-sans text-sm text-brand-white/70">שיפור פרזנטציה וביטחון במה</span>
           </li>
         </ul>
 
@@ -843,7 +944,7 @@
 
     <!-- Header -->
     <div class="text-center mb-16">
-      <div class="reveal section-label mb-4">תוצאות</div>
+      <div class="reveal section-label mb-4">תוצאות וגלריה</div>
       <h2 class="reveal delay-100 font-serif text-4xl md:text-5xl lg:text-6xl font-800 text-brand-white mb-6">
         <span class="gradient-text">תוצאות</span> שמדברות
       </h2>
@@ -852,81 +953,226 @@
       </p>
     </div>
 
-    <!-- Gallery Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+    <!-- ── Photos Row ── -->
+    <div class="reveal mb-4">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="h-px flex-1" style="background:linear-gradient(90deg,rgba(243,154,90,0.3),transparent);"></div>
+        <span class="font-sans text-xs tracking-widest text-brand-orange uppercase font-600">תמונות</span>
+        <div class="h-px flex-1" style="background:linear-gradient(90deg,transparent,rgba(243,154,90,0.3));"></div>
+      </div>
+    </div>
 
-      <!-- Gallery items – Before/After -->
-      <div class="reveal delay-100 gallery-card rounded-2xl relative" style="aspect-ratio:4/5; background: linear-gradient(135deg,#161616,#1e1e1e); border:1px solid rgba(243,154,90,0.15);">
-        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(243,154,90,0.15);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
-            </svg>
-          </div>
-          <div>
-            <p class="font-sans text-xs text-brand-white/50 tracking-wider">לפני / אחרי</p>
-            <p class="font-sans text-xs text-brand-orange mt-1 font-500">Classic Physique</p>
-          </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+      <!-- Photo 1 -->
+      <div class="reveal delay-100 gallery-card rounded-2xl overflow-hidden cursor-pointer relative"
+           style="aspect-ratio:3/4; border:1px solid rgba(243,154,90,0.15);"
+           onclick="openLightbox('photo','photo1.jpg','מתחרה – Classic Physique')"
+           role="button" tabindex="0" aria-label="פתח תמונה 1">
+        <img src="photo1.jpg" alt="מתחרה פוזינג 1"
+             class="w-full h-full object-cover"
+             onerror="this.parentElement.classList.add('img-missing')" />
+        <!-- Fallback if no image yet -->
+        <div class="img-placeholder absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.4)" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/30">photo1.jpg</span>
         </div>
-        <div class="overlay absolute inset-0 rounded-2xl flex items-end p-5" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);">
-          <div>
-            <p class="font-serif text-base font-700 text-brand-white">טרנספורמציה מלאה</p>
-            <p class="font-sans text-xs text-brand-orange mt-1">8 שבועות ליווי</p>
+        <div class="overlay absolute inset-0 flex items-end p-4" style="background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 55%);">
+          <div class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            <span class="font-sans text-xs text-brand-white/80 font-500">הגדל</span>
           </div>
         </div>
       </div>
 
-      <!-- Video placeholder -->
-      <div class="reveal delay-200 gallery-card rounded-2xl relative md:row-span-1 cursor-pointer" style="aspect-ratio:4/5; background: linear-gradient(135deg,#141414,#1a1a1a); border:1px solid rgba(243,154,90,0.2);">
-        <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6">
-          <!-- Play button -->
-          <div class="relative">
-            <div class="w-20 h-20 rounded-full flex items-center justify-center pulse-ring" style="background: linear-gradient(135deg, #F39A5A, #D4845A);">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="#0B0B0B" aria-hidden="true">
-                <polygon points="5 3 19 12 5 21 5 3"/>
-              </svg>
-            </div>
-          </div>
-          <div class="text-center">
-            <p class="font-serif text-lg font-700 text-brand-white">וידאו פוזינג</p>
-            <p class="font-sans text-xs text-brand-white/50 mt-1">צפה בסשן אמיתי</p>
+      <!-- Photo 2 -->
+      <div class="reveal delay-200 gallery-card rounded-2xl overflow-hidden cursor-pointer relative"
+           style="aspect-ratio:3/4; border:1px solid rgba(243,154,90,0.15);"
+           onclick="openLightbox('photo','photo2.jpg','מתחרה – Classic Physique')"
+           role="button" tabindex="0" aria-label="פתח תמונה 2">
+        <img src="photo2.jpg" alt="מתחרה פוזינג 2"
+             class="w-full h-full object-cover"
+             onerror="this.parentElement.classList.add('img-missing')" />
+        <div class="img-placeholder absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.4)" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/30">photo2.jpg</span>
+        </div>
+        <div class="overlay absolute inset-0 flex items-end p-4" style="background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 55%);">
+          <div class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            <span class="font-sans text-xs text-brand-white/80 font-500">הגדל</span>
           </div>
         </div>
       </div>
 
-      <div class="reveal delay-300 gallery-card rounded-2xl relative" style="aspect-ratio:4/5; background: linear-gradient(135deg,#181818,#1c1c1c); border:1px solid rgba(243,154,90,0.15);">
-        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-          <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: rgba(243,154,90,0.15);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
-            </svg>
-          </div>
-          <div>
-            <p class="font-sans text-xs text-brand-white/50 tracking-wider">גלריית תחרות</p>
-            <p class="font-sans text-xs text-brand-orange mt-1 font-500">Bodybuilding</p>
-          </div>
+      <!-- Photo 3 -->
+      <div class="reveal delay-300 gallery-card rounded-2xl overflow-hidden cursor-pointer relative"
+           style="aspect-ratio:3/4; border:1px solid rgba(243,154,90,0.15);"
+           onclick="openLightbox('photo','photo3.jpg','מתחרה – Men\'s Physique')"
+           role="button" tabindex="0" aria-label="פתח תמונה 3">
+        <img src="photo3.jpg" alt="מתחרה פוזינג 3"
+             class="w-full h-full object-cover"
+             onerror="this.parentElement.classList.add('img-missing')" />
+        <div class="img-placeholder absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.4)" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/30">photo3.jpg</span>
         </div>
-        <div class="overlay absolute inset-0 rounded-2xl flex items-end p-5" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);">
-          <div>
-            <p class="font-serif text-base font-700 text-brand-white">ניצחון בתחרות</p>
-            <p class="font-sans text-xs text-brand-orange mt-1">מקום ראשון – Bodybuilding</p>
+        <div class="overlay absolute inset-0 flex items-end p-4" style="background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,transparent 55%);">
+          <div class="flex items-center gap-2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="2" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            <span class="font-sans text-xs text-brand-white/80 font-500">הגדל</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- CTA under gallery -->
+    <!-- ── Videos Row ── -->
+    <div class="reveal mb-4">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="h-px flex-1" style="background:linear-gradient(90deg,rgba(243,154,90,0.3),transparent);"></div>
+        <span class="font-sans text-xs tracking-widest text-brand-orange uppercase font-600">סרטונים</span>
+        <div class="h-px flex-1" style="background:linear-gradient(90deg,transparent,rgba(243,154,90,0.3));"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+
+      <!-- Video 1 -->
+      <div class="reveal delay-100 gallery-card rounded-2xl overflow-hidden cursor-pointer relative"
+           style="aspect-ratio:9/16; border:1px solid rgba(243,154,90,0.2);"
+           onclick="openLightbox('video','video1.mp4','סרטון פוזינג 1')"
+           role="button" tabindex="0" aria-label="הפעל סרטון 1">
+        <!-- Thumbnail from video -->
+        <video src="video1.mp4" class="w-full h-full object-cover" preload="metadata" muted
+               onerror="this.parentElement.classList.add('vid-missing')"></video>
+        <div class="vid-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.35)" stroke-width="1.5">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/25">video1.mp4</span>
+        </div>
+        <!-- Play overlay -->
+        <div class="overlay absolute inset-0 flex flex-col items-center justify-center gap-3" style="background:rgba(0,0,0,0.35);">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center pulse-ring" style="background:linear-gradient(135deg,#F39A5A,#D4845A);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0B0B0B" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="font-sans text-xs text-brand-white font-600 tracking-wide">סרטון 1</span>
+        </div>
+      </div>
+
+      <!-- Video 2 -->
+      <div class="reveal delay-200 gallery-card rounded-2xl overflow-hidden cursor-pointer relative"
+           style="aspect-ratio:9/16; border:1px solid rgba(243,154,90,0.2);"
+           onclick="openLightbox('video','video2.mp4','סרטון פוזינג 2')"
+           role="button" tabindex="0" aria-label="הפעל סרטון 2">
+        <video src="video2.mp4" class="w-full h-full object-cover" preload="metadata" muted
+               onerror="this.parentElement.classList.add('vid-missing')"></video>
+        <div class="vid-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.35)" stroke-width="1.5">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/25">video2.mp4</span>
+        </div>
+        <div class="overlay absolute inset-0 flex flex-col items-center justify-center gap-3" style="background:rgba(0,0,0,0.35);">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center pulse-ring" style="background:linear-gradient(135deg,#F39A5A,#D4845A);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0B0B0B" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="font-sans text-xs text-brand-white font-600 tracking-wide">סרטון 2</span>
+        </div>
+      </div>
+
+      <!-- Video 3 -->
+      <div class="reveal delay-300 gallery-card rounded-2xl overflow-hidden cursor-pointer relative"
+           style="aspect-ratio:9/16; border:1px solid rgba(243,154,90,0.2);"
+           onclick="openLightbox('video','video3.mp4','סרטון פוזינג 3')"
+           role="button" tabindex="0" aria-label="הפעל סרטון 3">
+        <video src="video3.mp4" class="w-full h-full object-cover" preload="metadata" muted
+               onerror="this.parentElement.classList.add('vid-missing')"></video>
+        <div class="vid-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.35)" stroke-width="1.5">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/25">video3.mp4</span>
+        </div>
+        <div class="overlay absolute inset-0 flex flex-col items-center justify-center gap-3" style="background:rgba(0,0,0,0.35);">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center pulse-ring" style="background:linear-gradient(135deg,#F39A5A,#D4845A);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0B0B0B" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="font-sans text-xs text-brand-white font-600 tracking-wide">סרטון 3</span>
+        </div>
+      </div>
+
+      <!-- Video 4 -->
+      <div class="reveal delay-400 gallery-card rounded-2xl overflow-hidden cursor-pointer relative"
+           style="aspect-ratio:9/16; border:1px solid rgba(243,154,90,0.2);"
+           onclick="openLightbox('video','video4.mp4','סרטון פוזינג 4')"
+           role="button" tabindex="0" aria-label="הפעל סרטון 4">
+        <video src="video4.mp4" class="w-full h-full object-cover" preload="metadata" muted
+               onerror="this.parentElement.classList.add('vid-missing')"></video>
+        <div class="vid-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 pointer-events-none" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(243,154,90,0.35)" stroke-width="1.5">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+          <span class="font-sans text-xs text-brand-white/25">video4.mp4</span>
+        </div>
+        <div class="overlay absolute inset-0 flex flex-col items-center justify-center gap-3" style="background:rgba(0,0,0,0.35);">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center pulse-ring" style="background:linear-gradient(135deg,#F39A5A,#D4845A);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0B0B0B" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+          <span class="font-sans text-xs text-brand-white font-600 tracking-wide">סרטון 4</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
     <div class="reveal text-center">
       <a href="https://www.instagram.com/neta_leibowitz1" target="_blank" rel="noopener"
          class="cta-ghost cursor-pointer inline-flex items-center gap-3 px-8 py-4 rounded-full font-sans font-600 text-sm tracking-wide">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
         </svg>
-        צפה בעוד תוצאות באינסטגרם
+        עוד תוכן באינסטגרם
       </a>
     </div>
   </div>
 </section>
+
+<!-- ══════════════════════════════════
+     LIGHTBOX MODAL
+══════════════════════════════════ -->
+<div id="lightbox" class="fixed inset-0 z-50 hidden" style="background:rgba(0,0,0,0.93);" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת">
+  <!-- Close button -->
+  <button onclick="closeLightbox()" aria-label="סגור"
+    class="absolute top-5 left-5 z-10 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-white/10"
+    style="border:1px solid rgba(255,255,255,0.15);">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+
+  <!-- Caption -->
+  <div id="lightbox-caption" class="absolute top-5 right-5 left-20 z-10">
+    <p class="font-sans text-sm text-white/60 font-500"></p>
+  </div>
+
+  <!-- Content -->
+  <div class="absolute inset-0 flex items-center justify-center p-4 md:p-10">
+    <div id="lightbox-content" class="max-w-full max-h-full flex items-center justify-center">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
 
 <!-- Divider -->
 <div class="divider" aria-hidden="true"></div>
@@ -1170,7 +1416,7 @@
 
         <!-- WhatsApp CTA -->
         <div class="reveal">
-          <a href="https://wa.me/972XXXXXXXXX" target="_blank" rel="noopener"
+          <a href="https://wa.me/972522355831" target="_blank" rel="noopener"
              class="whatsapp-btn cursor-pointer flex items-center justify-center gap-4 w-full py-5 px-8 rounded-2xl font-sans font-700 text-lg text-white tracking-wide"
              aria-label="פתח שיחת וואטסאפ עם VK Posing Coach">
             <!-- WhatsApp SVG icon -->
@@ -1210,7 +1456,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F39A5A" stroke-width="1.8" class="flex-shrink-0" aria-hidden="true">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
             </svg>
-            <span class="font-sans text-sm text-brand-white/65">vkposingcoach@gmail.com</span>
+            <span class="font-sans text-sm text-brand-white/65">052-2355831</span>
           </div>
         </div>
       </div>
@@ -1320,7 +1566,7 @@
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="2.2"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="white"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="white" stroke-width="2.5"/>
             </svg>
           </a>
-          <a href="https://wa.me/972XXXXXXXXX" target="_blank" rel="noopener"
+          <a href="https://wa.me/972522355831" target="_blank" rel="noopener"
              class="w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 cursor-pointer"
              style="background: #25D366;"
              aria-label="וואטסאפ של VK Posing Coach">
@@ -1715,6 +1961,72 @@
       }
     }
   })();
+
+
+  // ══════════════════════════════════
+  // LIGHTBOX SYSTEM
+  // ══════════════════════════════════
+  var lbActive = false;
+
+  function openLightbox(type, src, caption) {
+    var lb      = document.getElementById('lightbox');
+    var content = document.getElementById('lightbox-content');
+    var cap     = document.getElementById('lightbox-caption').querySelector('p');
+
+    content.innerHTML = '';
+    cap.textContent   = caption || '';
+
+    if (type === 'photo') {
+      var img    = document.createElement('img');
+      img.src    = src;
+      img.alt    = caption || 'תמונת פוזינג';
+      content.appendChild(img);
+    } else {
+      var vid         = document.createElement('video');
+      vid.src         = src;
+      vid.controls    = true;
+      vid.autoplay    = true;
+      vid.playsInline = true;
+      content.appendChild(vid);
+    }
+
+    lb.classList.remove('hidden', 'closing');
+    document.body.style.overflow = 'hidden';
+    lbActive = true;
+  }
+
+  function closeLightbox() {
+    var lb      = document.getElementById('lightbox');
+    var content = document.getElementById('lightbox-content');
+    lb.classList.add('closing');
+    document.body.style.overflow = '';
+    lbActive = false;
+    setTimeout(function() {
+      lb.classList.add('hidden');
+      lb.classList.remove('closing');
+      // stop video playback
+      var vid = content.querySelector('video');
+      if (vid) { vid.pause(); vid.src = ''; }
+      content.innerHTML = '';
+    }, 220);
+  }
+
+  // Close on backdrop click
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lbActive) closeLightbox();
+  });
+
+  // Keyboard support for gallery cards
+  document.querySelectorAll('[role="button"]').forEach(function(el) {
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    });
+  });
 </script>
 
 </body>
